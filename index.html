@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports and Games Quiz</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #e0f2fe; /* Light blue background */
+            color: #1e3a8a; /* Dark blue text */
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 2.5rem;
+            width: 100%;
+            text-align: center;
+        }
+        .btn {
+            background-color: #f97316; /* Orange */
+            color: #fff;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .btn:hover {
+            background-color: #ea580c;
+            transform: translateY(-2px);
+        }
+        .btn:active {
+            transform: translateY(0);
+        }
+        .drag-item {
+            background-color: #fde68a; /* Light orange */
+            color: #9a3412; /* Darker orange */
+            border-radius: 0.75rem;
+            padding: 0.5rem 1.25rem;
+            margin: 0.5rem;
+            cursor: grab;
+            display: inline-block;
+            transition: transform 0.2s ease;
+        }
+        .drag-item:active {
+            cursor: grabbing;
+        }
+        .drop-target {
+            background-color: #bfdbfe; /* Lighter blue */
+            border: 2px dashed #60a5fa; /* Blue dashed border */
+            border-radius: 0.75rem;
+            padding: 0.5rem 1.5rem;
+            margin: 0.5rem;
+            display: inline-block;
+            min-width: 150px;
+            text-align: center;
+            position: relative;
+        }
+        .drop-target.correct {
+            background-color: #d1fae5; /* Green */
+            border-color: #34d399;
+        }
+        .drop-target.incorrect {
+            animation: shake 0.5s ease-in-out;
+            background-color: #fee2e2; /* Red */
+            border-color: #ef4444;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+        .progress-bar {
+            height: 12px;
+            background-color: #e5e7eb;
+            border-radius: 9999px;
+            overflow: hidden;
+            margin-top: 1.5rem;
+        }
+        .progress-fill {
+            height: 100%;
+            background-color: #f97316;
+            transition: width 0.5s ease-in-out;
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .feedback-message {
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+        .message-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            padding: 2rem;
+            border-radius: 1rem;
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .message-box-content {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-blue-50 font-sans text-blue-900">
+    <div class="container fade-in">
+        <div id="game-container" class="card">
+            <div id="start-screen">
+                <h1 class="text-4xl font-bold mb-4">Word and Sentence Building</h1>
+                <h2 class="text-2xl font-semibold text-orange-600 mb-6">Sports and Games</h2>
+                <p class="text-lg mb-8">
+                    Hãy cùng khám phá thế giới của các môn thể thao và trò chơi qua một trò chơi thú vị nhé!
+                    Trò chơi này sẽ giúp bạn ôn tập và củng cố từ vựng, cấu trúc câu một cách cực kỳ hiệu quả.
+                </p>
+                <div class="space-x-4">
+                    <button id="start-btn" class="btn">Bắt đầu chơi</button>
+                    <button id="how-to-play-btn" class="btn">Cách chơi</button>
+                </div>
+            </div>
+
+            <div id="how-to-play-screen" class="hidden text-left">
+                <h2 class="text-3xl font-bold mb-4">Cách chơi</h2>
+                <p class="text-lg mb-4">Trò chơi của chúng ta có 3 vòng, tương ứng với 3 cấp độ:</p>
+                <ul class="list-disc list-inside text-left mb-6 space-y-2">
+                    <li>**Vòng 1 (Dễ):** Kéo thả từ để ghép thành cụm từ đúng về thể thao.</li>
+                    <li>**Vòng 2 (Trung bình):** Kéo thả các từ để sắp xếp thành câu hoàn chỉnh.</li>
+                    <li>**Vòng 3 (Khó):** Chọn từ đúng trong ngữ cảnh câu hoặc sửa câu sai.</li>
+                </ul>
+                <p class="text-lg mb-6">
+                    Mỗi câu trả lời đúng sẽ giúp bạn ghi điểm và chuyển sang câu hỏi tiếp theo.
+                    Hãy cùng chơi nào!
+                </p>
+                <button id="back-to-start-btn" class="btn">Quay lại</button>
+            </div>
+
+            <div id="quiz-screen" class="hidden">
+                <div id="progress-container" class="w-full mb-8">
+                    <div class="flex justify-between items-center text-sm font-semibold mb-2">
+                        <span id="question-label"></span>
+                        <span id="score-label">Điểm: 0</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <div id="question-content" class="min-h-[250px] flex flex-col justify-center items-center">
+                    <!-- Questions will be loaded here dynamically -->
+                </div>
+
+                <div id="feedback-container" class="mt-4 hidden">
+                    <p id="feedback-text" class="feedback-message text-xl"></p>
+                    <button id="next-btn" class="btn mt-4">Tiếp theo</button>
+                </div>
+            </div>
+
+            <div id="end-screen" class="hidden">
+                <h2 class="text-3xl font-bold mb-4 text-orange-600">Chúc mừng bạn!</h2>
+                <p class="text-xl mb-4">Bạn đã hoàn thành trò chơi!</p>
+                <p id="final-score" class="text-4xl font-bold mb-6"></p>
+                <p class="text-lg mb-8">Kiến thức của bạn về chủ đề "Sports and Games" đã rất vững chắc rồi đấy!</p>
+                <button id="play-again-btn" class="btn">Chơi lại</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom message box for alerts/confirms -->
+    <div id="message-box" class="message-box">
+        <span id="message-box-content"></span>
+        <button id="message-box-ok" class="btn mt-4">OK</button>
+    </div>
+
+    <!-- Sound effects -->
+    <audio id="correct-sound" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" preload="auto"></audio>
+    <audio id="incorrect-sound" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" preload="auto"></audio>
+
+    <script>
+        // Custom alert function
+        function showMessageBox(message) {
+            const msgBox = document.getElementById('message-box');
+            const msgContent = document.getElementById('message-box-content');
+            const okBtn = document.getElementById('message-box-ok');
+            msgContent.textContent = message;
+            msgBox.style.display = 'flex';
+            okBtn.onclick = () => {
+                msgBox.style.display = 'none';
+            };
+        }
+
+        const questions = [
+            // Vòng 1: Nhận diện và ghép từ vựng đơn lẻ.
+            {
+                type: 'drag-drop-pair',
+                title: 'Kéo và thả các từ để tạo thành các cụm từ đúng về thể thao.',
+                parts: [
+                    { question: 'go', answer: 'swimming' },
+                    { question: 'play', answer: 'football' },
+                    { question: 'do', answer: 'karate' },
+                    { question: 'table', answer: 'tennis' },
+                ],
+            },
+            // Vòng 2: Sắp xếp từ thành câu hoàn chỉnh.
+            {
+                type: 'drag-drop-sentence',
+                title: 'Kéo và thả các từ để sắp xếp thành câu hoàn chỉnh.',
+                sentence: 'Badminton is my favorite sport.',
+                shuffledWords: ['favorite', 'sport', 'badminton', 'is', 'my', '.'],
+            },
+            {
+                type: 'drag-drop-sentence',
+                title: 'Kéo và thả các từ để sắp xếp thành câu hoàn chỉnh.',
+                sentence: 'What sport do you like to play?',
+                shuffledWords: ['to', 'what', 'play', 'sport', 'you', 'do', '?'],
+            },
+            {
+                type: 'drag-drop-sentence',
+                title: 'Kéo và thả các từ để sắp xếp thành câu hoàn chỉnh.',
+                sentence: 'Volleyball is the most popular sport among students in my city.',
+                shuffledWords: ['my', 'sport', 'volleyball', 'the', 'is', 'among', 'students', 'popular', 'most', 'in', 'city', '.'],
+            },
+            {
+                type: 'drag-drop-sentence',
+                title: 'Kéo và thả các từ để sắp xếp thành câu hoàn chỉnh.',
+                sentence: 'I always go jogging with my friends in the park.',
+                shuffledWords: ['my', 'in', 'always', 'the', 'with', 'park', 'go', 'I', 'friends', 'jogging', '.'],
+            },
+            // Vòng 3: Chọn từ đúng trong ngữ cảnh câu và chỉnh sửa câu sai
+            {
+                type: 'multiple-choice',
+                title: 'Chọn từ đúng để hoàn thành câu.',
+                sentence: 'My brother is very good at __ basketball.',
+                options: ['play', 'playing', 'to play'],
+                correctAnswer: 'playing',
+                explanation: 'Sau giới từ "at", động từ phải thêm "-ing".',
+            },
+            {
+                type: 'multiple-choice',
+                title: 'Chọn từ đúng để hoàn thành câu.',
+                sentence: 'The children are __ a lot of fun at the beach.',
+                options: ['playing', 'doing', 'having'],
+                correctAnswer: 'having',
+                explanation: 'Cụm từ đúng là "have a lot of fun".',
+            },
+            {
+                type: 'multiple-choice',
+                title: 'Sửa câu sai: "My sister likes to does judo twice a week."',
+                sentence: 'My sister likes to __ judo twice a week.',
+                options: ['do', 'doing', 'did'],
+                correctAnswer: 'do',
+                explanation: 'Sau động từ "likes to", chúng ta dùng động từ nguyên mẫu không "to". Đáp án đúng là "do".',
+            },
+            {
+                type: 'multiple-choice',
+                title: 'Sửa câu sai: "He prefers to play volleyball than soccer."',
+                sentence: 'He prefers to play volleyball __ soccer.',
+                options: ['to', 'for', 'with'],
+                correctAnswer: 'to',
+                explanation: 'Cấu trúc đúng là "prefer something to something".',
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        const startScreen = document.getElementById('start-screen');
+        const howToPlayScreen = document.getElementById('how-to-play-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const endScreen = document.getElementById('end-screen');
+        const startBtn = document.getElementById('start-btn');
+        const howToPlayBtn = document.getElementById('how-to-play-btn');
+        const backToStartBtn = document.getElementById('back-to-start-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const playAgainBtn = document.getElementById('play-again-btn');
+        const questionLabel = document.getElementById('question-label');
+        const scoreLabel = document.getElementById('score-label');
+        const progressFill = document.getElementById('progress-fill');
+        const questionContent = document.getElementById('question-content');
+        const feedbackContainer = document.getElementById('feedback-container');
+        const feedbackText = document.getElementById('feedback-text');
+        const finalScore = document.getElementById('final-score');
+        const correctSound = document.getElementById('correct-sound');
+        const incorrectSound = document.getElementById('incorrect-sound');
+
+        // Event listeners
+        startBtn.addEventListener('click', startGame);
+        howToPlayBtn.addEventListener('click', showHowToPlay);
+        backToStartBtn.addEventListener('click', () => {
+            howToPlayScreen.classList.add('hidden');
+            startScreen.classList.remove('hidden');
+        });
+        nextBtn.addEventListener('click', () => {
+            currentQuestionIndex++;
+            renderQuestion();
+        });
+        playAgainBtn.addEventListener('click', () => {
+            currentQuestionIndex = 0;
+            score = 0;
+            endScreen.classList.add('hidden');
+            startScreen.classList.remove('hidden');
+            updateProgress();
+        });
+
+        function startGame() {
+            startScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            currentQuestionIndex = 0;
+            score = 0;
+            updateProgress();
+            renderQuestion();
+        }
+
+        function showHowToPlay() {
+            startScreen.classList.add('hidden');
+            howToPlayScreen.classList.remove('hidden');
+        }
+
+        function updateProgress() {
+            const totalQuestions = questions.length;
+            const progress = (currentQuestionIndex / totalQuestions) * 100;
+            progressFill.style.width = `${progress}%`;
+            scoreLabel.textContent = `Điểm: ${score}`;
+        }
+
+        function renderQuestion() {
+            if (currentQuestionIndex >= questions.length) {
+                showEndScreen();
+                return;
+            }
+
+            const currentQuestion = questions[currentQuestionIndex];
+            questionLabel.textContent = `Câu hỏi ${currentQuestionIndex + 1} / ${questions.length}`;
+            feedbackContainer.classList.add('hidden');
+            questionContent.innerHTML = '';
+            updateProgress();
+
+            if (currentQuestion.type === 'drag-drop-pair') {
+                renderDragDropPair(currentQuestion);
+            } else if (currentQuestion.type === 'drag-drop-sentence') {
+                renderDragDropSentence(currentQuestion);
+            } else if (currentQuestion.type === 'multiple-choice') {
+                renderMultipleChoice(currentQuestion);
+            }
+        }
+
+        function renderDragDropPair(question) {
+            const dropZone = document.createElement('div');
+            dropZone.classList.add('flex', 'flex-col', 'items-center', 'space-y-4', 'mb-8', 'w-full');
+
+            const dragZone = document.createElement('div');
+            dragZone.classList.add('flex', 'flex-wrap', 'justify-center', 'mb-8');
+            const shuffledAnswers = shuffleArray(question.parts.map(p => p.answer));
+
+            shuffledAnswers.forEach(ans => {
+                const item = document.createElement('div');
+                item.textContent = ans;
+                item.classList.add('drag-item');
+                item.setAttribute('draggable', true);
+                item.setAttribute('data-word', ans); // Thêm data-word để dễ dàng tìm kiếm
+                item.addEventListener('dragstart', (e) => e.dataTransfer.setData('text/plain', e.target.textContent));
+                dragZone.appendChild(item);
+            });
+
+            question.parts.forEach((part, index) => {
+                const pair = document.createElement('div');
+                pair.classList.add('flex', 'items-center', 'space-x-4');
+                const questionWord = document.createElement('span');
+                questionWord.textContent = part.question;
+                questionWord.classList.add('text-2xl', 'font-bold');
+                const dropTarget = document.createElement('div');
+                dropTarget.classList.add('drop-target', 'text-2xl');
+                dropTarget.dataset.correct = part.answer;
+                dropTarget.textContent = '...';
+
+                dropTarget.addEventListener('dragover', (e) => e.preventDefault());
+                dropTarget.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    const draggedWord = e.dataTransfer.getData('text/plain');
+                    if (draggedWord === dropTarget.dataset.correct) {
+                        dropTarget.textContent = draggedWord;
+                        dropTarget.classList.remove('incorrect');
+                        dropTarget.classList.add('correct');
+                        // Sửa lỗi: Tìm phần tử drag-item trong toàn bộ questionContent
+                        const draggedItem = questionContent.querySelector(`.drag-item[data-word="${draggedWord}"]`);
+                        if (draggedItem) {
+                            draggedItem.style.display = 'none';
+                        }
+                        checkAllPairs(question.parts.length);
+                    } else {
+                        dropTarget.classList.add('incorrect');
+                        incorrectSound.play();
+                        showMessageBox('Oops! Cố gắng thêm một chút nữa nhé!');
+                    }
+                });
+                pair.appendChild(questionWord);
+                pair.appendChild(dropTarget);
+                dropZone.appendChild(pair);
+            });
+
+            questionContent.appendChild(dragZone);
+            questionContent.appendChild(dropZone);
+
+            let correctCount = 0;
+            function checkAllPairs(total) {
+                correctCount++;
+                if (correctCount === total) {
+                    onCorrectAnswer();
+                }
+            }
+        }
+
+        function renderDragDropSentence(question) {
+            const dropZone = document.createElement('div');
+            dropZone.classList.add('flex', 'flex-wrap', 'justify-center', 'mb-8', 'min-h-[100px]');
+            const dragZone = document.createElement('div');
+            dragZone.classList.add('flex', 'flex-wrap', 'justify-center', 'mb-8');
+
+            question.shuffledWords.forEach(word => {
+                const item = document.createElement('div');
+                item.textContent = word;
+                item.classList.add('drag-item');
+                item.setAttribute('draggable', true);
+                item.setAttribute('data-word', word); // Thêm data-word để dễ dàng tìm kiếm
+                item.addEventListener('dragstart', (e) => e.dataTransfer.setData('text/plain', e.target.textContent));
+                dragZone.appendChild(item);
+            });
+
+            const dropTarget = document.createElement('div');
+            dropTarget.classList.add('drop-target', 'text-2xl', 'p-4', 'min-h-[80px]', 'w-full', 'mb-4');
+            dropTarget.textContent = 'Thả các từ vào đây...';
+
+            dropTarget.addEventListener('dragover', (e) => e.preventDefault());
+            dropTarget.addEventListener('drop', (e) => {
+                e.preventDefault();
+                const draggedWord = e.dataTransfer.getData('text/plain');
+                if (dropTarget.textContent === 'Thả các từ vào đây...') {
+                    dropTarget.textContent = draggedWord;
+                } else {
+                    dropTarget.textContent += ' ' + draggedWord;
+                }
+                // Sửa lỗi: Tìm phần tử drag-item trong toàn bộ questionContent
+                const draggedItem = questionContent.querySelector(`.drag-item[data-word="${draggedWord}"]`);
+                if (draggedItem) {
+                    draggedItem.style.display = 'none';
+                }
+            });
+
+            questionContent.appendChild(dragZone);
+            questionContent.appendChild(dropTarget);
+
+            const checkBtn = document.createElement('button');
+            checkBtn.classList.add('btn', 'mt-4');
+            checkBtn.textContent = 'Kiểm tra';
+            checkBtn.addEventListener('click', () => {
+                const result = dropTarget.textContent.replace(/\s+/g, ' ').trim();
+                const correct = question.sentence.replace(/\s+/g, ' ').trim();
+                if (result === correct) {
+                    onCorrectAnswer();
+                } else {
+                    onIncorrectAnswer('Chưa đúng rồi! Cố gắng thêm một chút nữa nhé!');
+                    dropTarget.classList.add('incorrect');
+                }
+            });
+            questionContent.appendChild(checkBtn);
+        }
+
+        function renderMultipleChoice(question) {
+            const questionText = document.createElement('p');
+            questionText.classList.add('text-2xl', 'font-semibold', 'mb-6', 'w-full');
+            questionText.innerHTML = question.title;
+            questionContent.appendChild(questionText);
+            
+            const sentenceContainer = document.createElement('p');
+            sentenceContainer.classList.add('text-lg', 'font-normal', 'mb-6');
+            sentenceContainer.innerHTML = question.sentence.replace('__', '<span class="text-orange-600 font-bold">...</span>');
+            questionContent.appendChild(sentenceContainer);
+
+            const optionsContainer = document.createElement('div');
+            optionsContainer.classList.add('flex', 'flex-col', 'space-y-4', 'w-full');
+            
+            question.options.forEach(option => {
+                const optionBtn = document.createElement('button');
+                optionBtn.textContent = option;
+                optionBtn.classList.add('btn', 'bg-blue-200', 'text-blue-900', 'hover:bg-blue-300', 'transition-colors', 'duration-200');
+                optionBtn.addEventListener('click', () => {
+                    if (option === question.correctAnswer) {
+                        onCorrectAnswer();
+                    } else {
+                        onIncorrectAnswer('Chưa đúng rồi! Hãy thử lại nào!');
+                    }
+                });
+                optionsContainer.appendChild(optionBtn);
+            });
+            questionContent.appendChild(optionsContainer);
+        }
+
+        function onCorrectAnswer() {
+            score++;
+            correctSound.play();
+            feedbackText.textContent = 'Chính xác! Tuyệt vời!';
+            feedbackText.classList.remove('text-red-600');
+            feedbackText.classList.add('text-green-600');
+            feedbackContainer.classList.remove('hidden');
+            document.querySelectorAll('.drag-item, .drop-target, .btn').forEach(el => {
+                el.style.pointerEvents = 'none';
+            });
+            setTimeout(() => {
+                document.querySelectorAll('.drag-item, .drop-target, .btn').forEach(el => {
+                    el.style.pointerEvents = 'auto';
+                });
+            }, 1000);
+            updateProgress();
+        }
+
+        function onIncorrectAnswer(message) {
+            incorrectSound.play();
+            feedbackText.textContent = message;
+            feedbackText.classList.remove('text-green-600');
+            feedbackText.classList.add('text-red-600');
+            feedbackContainer.classList.remove('hidden');
+        }
+
+        function showEndScreen() {
+            quizScreen.classList.add('hidden');
+            endScreen.classList.remove('hidden');
+            finalScore.textContent = `Điểm: ${score} / ${questions.length}`;
+        }
+
+        // Utility function to shuffle an array
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Initial setup
+        window.addEventListener('load', () => {
+            // No action needed here as event listeners are already set up.
+        });
+    </script>
+</body>
+</html>

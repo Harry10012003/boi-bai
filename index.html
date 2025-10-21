@@ -3,571 +3,852 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sports and Games Quiz</title>
-    <!-- Tailwind CSS CDN -->
+    <title>Mystic Cards - Trải nghiệm bói bài</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Inter Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #e0f2fe; /* Light blue background */
-            color: #1e3a8a; /* Dark blue text */
+            background: #000;
+            color: #fff;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            font-size: 0.95rem;
         }
+
         .container {
-            max-width: 900px;
-            margin: auto;
-            min-height: 100vh;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(16, 21, 56, 1) 0%, rgba(0, 0, 0, 1) 70%);
+            border: 4px solid transparent;
+            border-image: linear-gradient(45deg, #FFD700, #DAA520, #FFD700);
+            border-image-slice: 1;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            padding: 2rem;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 1rem;
-        }
-        .card {
-            background-color: #ffffff;
+            transition: all 0.5s ease-in-out;
+            max-width: 95%;
+            max-height: 95%;
             border-radius: 1.5rem;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-            padding: 2.5rem;
+        }
+
+        .screen {
+            display: none;
             width: 100%;
-            text-align: center;
+            max-width: 600px;
+            animation: fadeIn 0.8s ease-out;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
         }
-        .btn {
-            background-color: #f97316; /* Orange */
-            color: #fff;
-            padding: 0.75rem 2rem;
-            border-radius: 9999px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-        }
-        .btn:hover {
-            background-color: #ea580c;
-            transform: translateY(-2px);
-        }
-        .btn:active {
-            transform: translateY(0);
-        }
-        .drag-item {
-            background-color: #fde68a; /* Light orange */
-            color: #9a3412; /* Darker orange */
-            border-radius: 0.75rem;
-            padding: 0.5rem 1.25rem;
-            margin: 0.5rem;
-            cursor: grab;
-            display: inline-block;
-            transition: transform 0.2s ease;
-        }
-        .drag-item:active {
-            cursor: grabbing;
-        }
-        .drop-target {
-            background-color: #bfdbfe; /* Lighter blue */
-            border: 2px dashed #60a5fa; /* Blue dashed border */
-            border-radius: 0.75rem;
-            padding: 0.5rem 1.5rem;
-            margin: 0.5rem;
-            display: inline-block;
-            min-width: 150px;
-            text-align: center;
-            position: relative;
-        }
-        .drop-target.correct {
-            background-color: #d1fae5; /* Green */
-            border-color: #34d399;
-        }
-        .drop-target.incorrect {
-            animation: shake 0.5s ease-in-out;
-            background-color: #fee2e2; /* Red */
-            border-color: #ef4444;
-        }
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-5px); }
-            40%, 80% { transform: translateX(5px); }
-        }
-        .progress-bar {
-            height: 12px;
-            background-color: #e5e7eb;
-            border-radius: 9999px;
-            overflow: hidden;
-            margin-top: 1.5rem;
-        }
-        .progress-fill {
-            height: 100%;
-            background-color: #f97316;
-            transition: width 0.5s ease-in-out;
-        }
-        .fade-in {
-            animation: fadeIn 0.8s ease-in-out;
-        }
+
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .feedback-message {
-            margin-top: 1rem;
-            font-weight: 600;
+
+        .main-frame {
+            border: 2px solid #FFD700;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            background: rgba(255, 215, 0, 0.05);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+            width: 100%;
+            max-width: 600px;
         }
-        .message-box {
-            position: fixed;
+
+        .scrollable-text-box {
+            max-height: 50vh;
+            overflow-y: auto;
+        }
+
+        /* Custom scrollbar for webkit browsers */
+        .scrollable-text-box::-webkit-scrollbar {
+            width: 8px;
+            background: transparent;
+        }
+
+        .scrollable-text-box::-webkit-scrollbar-thumb {
+            background-color: #DAA520;
+            border-radius: 10px;
+            border: 2px solid #000;
+        }
+
+        .button {
+            background: linear-gradient(90deg, #FFD700, #DAA520);
+            color: #000;
+            padding: 0.8rem 2.5rem;
+            font-weight: 600;
+            border-radius: 9999px;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            margin-top: 1.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+        }
+
+        .button-secondary {
+            background: #2D3748;
+            color: #fff;
+            box-shadow: none;
+            border: 1px solid #4A5568;
+        }
+        
+        .button-secondary:hover {
+            background: #4A5568;
+            transform: scale(1.02);
+            box-shadow: none;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+            width: 100%;
+            justify-items: center;
+            transition: transform 0.5s ease-in-out;
+            padding-top: 1rem;
+        }
+
+        .card {
+            width: 60px;
+            height: 84px;
+            border-radius: 10px;
+            background: #444;
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        .card:hover:not(.flipped) {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 8px 16px rgba(255, 215, 0, 0.4);
+        }
+
+        .card-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            font-family: 'Playfair Display', serif;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #0f0c29, #3a3b5a, #0f0c29);
+            border: 2px solid gold;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-back::before {
+            content: '';
+            position: absolute;
             top: 50%;
             left: 50%;
-            transform: translate(-50%, -50%);
-            background-color: rgba(0, 0, 0, 0.7);
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 60%);
+            animation: sparkle 2s infinite linear;
+        }
+
+        @keyframes sparkle {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .card-front {
+            transform: rotateY(180deg);
+            background: #1a1a1a;
             color: #fff;
-            padding: 2rem;
-            border-radius: 1rem;
-            z-index: 1000;
-            display: none;
+            padding: 5px;
+            box-sizing: border-box;
+            border: 1px solid #333;
             flex-direction: column;
+            justify-content: center;
             align-items: center;
             text-align: center;
+            background-size: cover;
+            background-position: center;
         }
-        .message-box-content {
-            font-size: 1.5rem;
-            font-weight: 700;
+        
+        .card-meaning-container {
+            width: 100%;
+            max-width: 400px;
+            margin-top: 2rem;
+        }
+
+        .card-meaning {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 1rem;
+            padding: 1.5rem;
             margin-bottom: 1rem;
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .card-meaning:hover {
+            transform: scale(1.02);
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-content {
+            background: #111;
+            border: 2px solid gold;
+            border-radius: 1rem;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: left;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-body {
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        
+        .modal-close {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #aaa;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .message-box {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(255, 215, 0, 0.9);
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 9999px;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            z-index: 101;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
         }
     </style>
 </head>
-<body class="bg-blue-50 font-sans text-blue-900">
-    <div class="container fade-in">
-        <div id="game-container" class="card">
-            <div id="start-screen">
-                <h1 class="text-4xl font-bold mb-4">Word and Sentence Building</h1>
-                <h2 class="text-2xl font-semibold text-orange-600 mb-6">Sports and Games</h2>
-                <p class="text-lg mb-8">
-                    Hãy cùng khám phá thế giới của các môn thể thao và trò chơi qua một trò chơi thú vị nhé!
-                    Trò chơi này sẽ giúp bạn ôn tập và củng cố từ vựng, cấu trúc câu một cách cực kỳ hiệu quả.
-                </p>
-                <div class="space-x-4">
-                    <button id="start-btn" class="btn">Bắt đầu chơi</button>
-                    <button id="how-to-play-btn" class="btn">Cách chơi</button>
+<body class="bg-black text-white">
+    <div class="container relative">
+        <!-- Loading Screen -->
+        <div id="loadingScreen" class="absolute inset-0 flex justify-center items-center bg-black bg-opacity-75 z-50">
+            <svg class="animate-spin h-10 w-10 text-yellow-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+        </div>
+
+        <!-- Màn 1: Chào mừng -->
+        <div id="welcomeScreen" class="screen flex flex-col items-center">
+            <h1 class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-yellow-600">Mystic Cards</h1>
+            <div class="main-frame">
+                <p class="text-gray-300">Chào mừng bạn trở lại, người lữ hành. Hãy để những lá bài dẫn đường đến những điều bí ẩn.</p>
+            </div>
+            <button id="startButton" class="button">Bắt đầu trải nghiệm</button>
+            <p id="userIdDisplay" class="text-sm text-gray-500 mt-4"></p>
+        </div>
+
+        <!-- Màn 2: Chọn chế độ chơi -->
+        <div id="modeScreen" class="screen flex flex-col items-center">
+            <div class="main-frame">
+                <h2>Chọn chế độ chơi</h2>
+                <div class="space-y-4 w-full max-w-xs mx-auto">
+                    <button id="threeCardMode" class="button w-full">Trải bài 3 lá (Past – Present – Future)</button>
+                    <h3 class="text-lg text-gray-300 mt-6 mb-2">Câu hỏi theo chủ đề</h3>
+                    <button id="loveMode" class="button w-full button-secondary">Tình yêu ❤️</button>
+                    <button id="workMode" class="button w-full button-secondary">Công việc 💼</button>
+                    <button id="healthMode" class="button w-full button-secondary">Sức khỏe 🌿</button>
+                    <button id="dailyCardMode" class="button w-full mt-4 button-secondary">Lá bài hôm nay ✨</button>
                 </div>
             </div>
+            <button id="viewReadingsButton" class="text-yellow-500 text-sm mt-6 hover:underline">Xem nhật ký bói bài</button>
+        </div>
 
-            <div id="how-to-play-screen" class="hidden text-left">
-                <h2 class="text-3xl font-bold mb-4">Cách chơi</h2>
-                <p class="text-lg mb-4">Trò chơi của chúng ta có 3 vòng, tương ứng với 3 cấp độ:</p>
-                <ul class="list-disc list-inside text-left mb-6 space-y-2">
-                    <li>**Vòng 1 (Dễ):** Kéo thả từ để ghép thành cụm từ đúng về thể thao.</li>
-                    <li>**Vòng 2 (Trung bình):** Kéo thả các từ để sắp xếp thành câu hoàn chỉnh.</li>
-                    <li>**Vòng 3 (Khó):** Chọn từ đúng trong ngữ cảnh câu hoặc sửa câu sai.</li>
-                </ul>
-                <p class="text-lg mb-6">
-                    Mỗi câu trả lời đúng sẽ giúp bạn ghi điểm và chuyển sang câu hỏi tiếp theo.
-                    Hãy cùng chơi nào!
-                </p>
-                <button id="back-to-start-btn" class="btn">Quay lại</button>
+        <!-- Màn 3: Rút bài -->
+        <div id="drawScreen" class="screen flex flex-col items-center">
+            <div class="main-frame">
+                <h2 id="drawInstructions" class="text-2xl font-semibold mb-6">Hãy chọn 3 lá bài</h2>
+                <div id="cardContainer" class="card-grid"></div>
             </div>
+            <button id="restartFromDrawButton" class="button button-secondary">Chơi lại</button>
+        </div>
 
-            <div id="quiz-screen" class="hidden">
-                <div id="progress-container" class="w-full mb-8">
-                    <div class="flex justify-between items-center text-sm font-semibold mb-2">
-                        <span id="question-label"></span>
-                        <span id="score-label">Điểm: 0</span>
-                    </div>
-                    <div class="progress-bar">
-                        <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
-                    </div>
-                </div>
-
-                <div id="question-content" class="min-h-[250px] flex flex-col justify-center items-center">
-                    <!-- Questions will be loaded here dynamically -->
-                </div>
-
-                <div id="feedback-container" class="mt-4 hidden">
-                    <p id="feedback-text" class="feedback-message text-xl"></p>
-                    <button id="next-btn" class="btn mt-4">Tiếp theo</button>
+        <!-- Màn 4: Giải nghĩa -->
+        <div id="interpretationScreen" class="screen flex flex-col items-center">
+            <div class="main-frame">
+                <h2 id="interpretationTitle" class="text-2xl font-semibold mb-6"></h2>
+                <div class="scrollable-text-box">
+                    <div id="cardInterpretations" class="space-y-6"></div>
                 </div>
             </div>
+            <div class="flex space-x-4 mt-6">
+                 <button id="restartFromInterpretationButton" class="button button-secondary">Chơi lại</button>
+                 <button id="viewSummaryButton" class="button">Nhận lời khuyên ✨</button>
+            </div>
+        </div>
 
-            <div id="end-screen" class="hidden">
-                <h2 class="text-3xl font-bold mb-4 text-orange-600">Chúc mừng bạn!</h2>
-                <p class="text-xl mb-4">Bạn đã hoàn thành trò chơi!</p>
-                <p id="final-score" class="text-4xl font-bold mb-6"></p>
-                <p class="text-lg mb-8">Kiến thức của bạn về chủ đề "Sports and Games" đã rất vững chắc rồi đấy!</p>
-                <button id="play-again-btn" class="btn">Chơi lại</button>
+        <!-- Màn 5: Lời khuyên tổng kết -->
+        <div id="summaryScreen" class="screen flex flex-col items-center">
+            <div class="main-frame scrollable-text-box">
+                <h2 class="text-2xl font-semibold mb-6">Lời khuyên dành cho bạn</h2>
+                <p id="summaryMessage" class="text-lg text-gray-300"></p>
+            </div>
+            <div id="summaryCardIcons" class="flex justify-center space-x-4 mb-4"></div>
+            <div class="flex space-x-4">
+                <button id="restartButton" class="button button-secondary">Chơi lại</button>
+                <button id="shareButton" class="button">Chia sẻ</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Custom message box -->
+    <div id="messageBox" class="message-box"></div>
+
+    <!-- Modal for Saved Readings -->
+    <div id="readingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="text-2xl font-semibold">Nhật ký bói bài</h3>
+                <span class="modal-close" id="closeModalButton">&times;</span>
+            </div>
+            <div class="modal-body" id="readingsList">
+                <p class="text-gray-400">Không có bản ghi nào.</p>
             </div>
         </div>
     </div>
 
-    <!-- Custom message box for alerts/confirms -->
-    <div id="message-box" class="message-box">
-        <span id="message-box-content"></span>
-        <button id="message-box-ok" class="btn mt-4">OK</button>
-    </div>
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, addDoc, onSnapshot, collection, query, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    <!-- Sound effects -->
-    <audio id="correct-sound" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" preload="auto"></audio>
-    <audio id="incorrect-sound" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" preload="auto"></audio>
+        setLogLevel('debug');
+        
+        // Global variables provided by the canvas environment
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
 
-    <script>
-        // Custom alert function
-        function showMessageBox(message) {
-            const msgBox = document.getElementById('message-box');
-            const msgContent = document.getElementById('message-box-content');
-            const okBtn = document.getElementById('message-box-ok');
-            msgContent.textContent = message;
-            msgBox.style.display = 'flex';
-            okBtn.onclick = () => {
-                msgBox.style.display = 'none';
-            };
-        }
+        let db;
+        let auth;
+        let userId;
 
-        const questions = [
-            // Vòng 1: Nhận diện và ghép từ vựng đơn lẻ.
-            {
-                type: 'drag-drop-pair',
-                title: 'Kéo và thả các từ để tạo thành các cụm từ đúng về thể thao.',
-                parts: [
-                    { question: 'go', answer: 'swimming' },
-                    { question: 'play', answer: 'football' },
-                    { question: 'do', answer: 'karate' },
-                    { question: 'table', answer: 'tennis' },
-                ],
-            },
-            // Vòng 2: Sắp xếp từ thành câu hoàn chỉnh.
-            {
-                type: 'drag-drop-sentence',
-                title: 'Kéo và thả các từ để sắp xếp thành câu hoàn chỉnh.',
-                sentence: 'Badminton is my favorite sport.',
-                shuffledWords: ['favorite', 'sport', 'badminton', 'is', 'my', '.'],
-            },
-            {
-                type: 'drag-drop-sentence',
-                title: 'Kéo và thả các từ để sắp xếp thành câu hoàn chỉnh.',
-                sentence: 'What sport do you like to play?',
-                shuffledWords: ['to', 'what', 'play', 'sport', 'you', 'do', '?'],
-            },
-            {
-                type: 'drag-drop-sentence',
-                title: 'Kéo và thả các từ để sắp xếp thành câu hoàn chỉnh.',
-                sentence: 'Volleyball is the most popular sport among students in my city.',
-                shuffledWords: ['my', 'sport', 'volleyball', 'the', 'is', 'among', 'students', 'popular', 'most', 'in', 'city', '.'],
-            },
-            {
-                type: 'drag-drop-sentence',
-                title: 'Kéo và thả các từ để sắp xếp thành câu hoàn chỉnh.',
-                sentence: 'I always go jogging with my friends in the park.',
-                shuffledWords: ['my', 'in', 'always', 'the', 'with', 'park', 'go', 'I', 'friends', 'jogging', '.'],
-            },
-            // Vòng 3: Chọn từ đúng trong ngữ cảnh câu và chỉnh sửa câu sai
-            {
-                type: 'multiple-choice',
-                title: 'Chọn từ đúng để hoàn thành câu.',
-                sentence: 'My brother is very good at __ basketball.',
-                options: ['play', 'playing', 'to play'],
-                correctAnswer: 'playing',
-                explanation: 'Sau giới từ "at", động từ phải thêm "-ing".',
-            },
-            {
-                type: 'multiple-choice',
-                title: 'Chọn từ đúng để hoàn thành câu.',
-                sentence: 'The children are __ a lot of fun at the beach.',
-                options: ['playing', 'doing', 'having'],
-                correctAnswer: 'having',
-                explanation: 'Cụm từ đúng là "have a lot of fun".',
-            },
-            {
-                type: 'multiple-choice',
-                title: 'Sửa câu sai: "My sister likes to does judo twice a week."',
-                sentence: 'My sister likes to __ judo twice a week.',
-                options: ['do', 'doing', 'did'],
-                correctAnswer: 'do',
-                explanation: 'Sau động từ "likes to", chúng ta dùng động từ nguyên mẫu không "to". Đáp án đúng là "do".',
-            },
-            {
-                type: 'multiple-choice',
-                title: 'Sửa câu sai: "He prefers to play volleyball than soccer."',
-                sentence: 'He prefers to play volleyball __ soccer.',
-                options: ['to', 'for', 'with'],
-                correctAnswer: 'to',
-                explanation: 'Cấu trúc đúng là "prefer something to something".',
-            }
+        const synth = new Tone.Synth().toDestination();
+        const drawSound = new Tone.PolySynth().toDestination();
+
+        // Card data - 18 cards with images and new meanings
+        const cards = [
+            { name: "Mặt trời", image: "https://placehold.co/80x112/DAA520/000000?text=Mặt+trời", meaning: "Mặt trời đang soi sáng,\ncuộc đời bạn sắp có deal hời,\nkhông trúng xổ số thì cũng được miễn phí ship." },
+            { name: "Mặt trăng", image: "https://placehold.co/80x112/4B0082/FFFFFF?text=Mặt+trăng", meaning: "Đừng đoán mò nữa,\ntrực giác mách bảo bạn sẽ tìm thấy món đồ bị mất\ndưới gầm giường thôi." },
+            { name: "Ngọn lửa", image: "https://placehold.co/80x112/FF4500/FFFFFF?text=Ngọn+lửa", meaning: "Đam mê của bạn đang bùng cháy,\nhãy châm thêm dầu vào lửa bằng cách\nđăng ký một khóa học online rồi lười đến hết tháng." },
+            { name: "Đại dương", image: "https://placehold.co/80x112/1E90FF/FFFFFF?text=Đại+dương", meaning: "Cảm xúc dạt dào như biển cả.\nHôm nay bạn vui, ngày mai bạn buồn,\nngày kia bạn lại nhận được tin nhắn từ crush." },
+            { name: "Ngọn núi", image: "https://placehold.co/80x112/A9A9A9/000000?text=Ngọn+núi", meaning: "Thử thách này cao như núi,\nnhưng bạn có thể vượt qua... bằng cách tìm đường vòng." },
+            { name: "Cây cầu", image: "https://placehold.co/80x112/8B4513/FFFFFF?text=Cây+cầu", meaning: "Mối quan hệ mới đang đến.\nHãy chuẩn bị tinh thần để kết bạn\nvới một người ăn rất nhiều nhưng không béo." },
+            { name: "Ngã rẽ", image: "https://placehold.co/80x112/808080/FFFFFF?text=Ngã+rẽ", meaning: "Bạn đứng trước ngã ba đường.\nChọn đi, hay là về nhà đi ngủ, việc gì mà phải suy nghĩ." },
+            { name: "Chìa khóa", image: "https://placehold.co/80x112/FFD700/000000?text=Chìa+khóa", meaning: "Giải pháp nằm ngay trong tay bạn,\nhoặc trong ví của bạn.\nCứ tiêu tiền đi, mọi chuyện sẽ tốt hơn." },
+            { name: "Ngôi sao", image: "https://placehold.co/80x112/FFFFE0/000000?text=Ngôi+sao", meaning: "Hãy ước một điều ước.\nVũ trụ sẽ lắng nghe,\nnhưng bạn vẫn phải tự mua đồ ăn về nấu." },
+            { name: "Hạt giống", image: "https://placehold.co/80x112/556B2F/FFFFFF?text=Hạt+giống", meaning: "Bạn đang gieo một hạt giống tốt.\nCố gắng tưới nước, bón phân,\ncòn hạt có nảy mầm hay không... thì vũ trụ sẽ lo." },
+            { name: "Con đường", image: "https://placehold.co/80x112/2F4F4F/FFFFFF?text=Con+đường", meaning: "Con đường phía trước còn dài.\nĐi nhanh lên không lại tắc đường." },
+            { name: "Lá chắn", image: "https://placehold.co/80x112/B0C4DE/000000?text=Lá+chắn", meaning: "Lá chắn này bảo vệ bạn khỏi drama.\nCứ thoải mái mà lướt Facebook." },
+            { name: "Chiếc gương", image: "https://placehold.co/80x112/C0C0C0/000000?text=Chiếc+gương", meaning: "Gương kia ngó lại, bạn thấy gì không?\nThấy một người đẹp trai/xinh gái\nđang đợi bạn đi ngủ sớm đấy." },
+            { name: "Đồng hồ cát", image: "https://placehold.co/80x112/CD853F/FFFFFF?text=Đồng+hồ+cát", meaning: "Thời gian trôi như cát.\nChậm lại một chút, không thì\ndeadline dí chạy không kịp đâu." },
+            { name: "Con thuyền", image: "https://placehold.co/80x112/4682B4/FFFFFF?text=Con+thuyền", meaning: "Thuyền ra khơi, gió căng buồm.\nChuẩn bị tinh thần để bắt đầu một dự án mới...\nmà không biết bắt đầu từ đâu." },
+            { name: "Ngọn nến", image: "https://placehold.co/80x112/D2B48C/000000?text=Ngọn+nến", meaning: "Ánh sáng của sự thật đang soi rọi.\nSắp tới, bạn sẽ phát hiện ra ai đó\nđã ăn trộm đồ ăn vặt của bạn." },
+            { name: "Cánh cửa", image: "https://placehold.co/80x112/A0522D/FFFFFF?text=Cánh+cửa", meaning: "Một cánh cửa mới sắp mở ra.\nĐừng sợ hãi, cứ đi thẳng vào,\ncó thể bên trong là một thế giới mới hoặc là nhà vệ sinh." },
+            { name: "Chim hạc", image: "https://placehold.co/80x112/DCDCDC/000000?text=Chim+hạc", meaning: "Chim hạc tượng trưng cho tự do.\nTự do tài chính sẽ đến,\nkhi bạn thôi cày view cho idol." },
         ];
 
-        let currentQuestionIndex = 0;
-        let score = 0;
+        let drawnCards = [];
+        let gameMode = '';
 
-        const startScreen = document.getElementById('start-screen');
-        const howToPlayScreen = document.getElementById('how-to-play-screen');
-        const quizScreen = document.getElementById('quiz-screen');
-        const endScreen = document.getElementById('end-screen');
-        const startBtn = document.getElementById('start-btn');
-        const howToPlayBtn = document.getElementById('how-to-play-btn');
-        const backToStartBtn = document.getElementById('back-to-start-btn');
-        const nextBtn = document.getElementById('next-btn');
-        const playAgainBtn = document.getElementById('play-again-btn');
-        const questionLabel = document.getElementById('question-label');
-        const scoreLabel = document.getElementById('score-label');
-        const progressFill = document.getElementById('progress-fill');
-        const questionContent = document.getElementById('question-content');
-        const feedbackContainer = document.getElementById('feedback-container');
-        const feedbackText = document.getElementById('feedback-text');
-        const finalScore = document.getElementById('final-score');
-        const correctSound = document.getElementById('correct-sound');
-        const incorrectSound = document.getElementById('incorrect-sound');
+        const elements = {
+            loadingScreen: document.getElementById('loadingScreen'),
+            welcomeScreen: document.getElementById('welcomeScreen'),
+            modeScreen: document.getElementById('modeScreen'),
+            drawScreen: document.getElementById('drawScreen'),
+            interpretationScreen: document.getElementById('interpretationScreen'),
+            summaryScreen: document.getElementById('summaryScreen'),
+            
+            startButton: document.getElementById('startButton'),
+            threeCardMode: document.getElementById('threeCardMode'),
+            loveMode: document.getElementById('loveMode'),
+            workMode: document.getElementById('workMode'),
+            healthMode: document.getElementById('healthMode'),
+            dailyCardMode: document.getElementById('dailyCardMode'),
+            viewReadingsButton: document.getElementById('viewReadingsButton'),
+            
+            cardContainer: document.getElementById('cardContainer'),
+            drawInstructions: document.getElementById('drawInstructions'),
+            
+            interpretationTitle: document.getElementById('interpretationTitle'),
+            cardInterpretations: document.getElementById('cardInterpretations'),
+            viewSummaryButton: document.getElementById('viewSummaryButton'),
+            restartFromDrawButton: document.getElementById('restartFromDrawButton'),
+            restartFromInterpretationButton: document.getElementById('restartFromInterpretationButton'),
+            
+            summaryMessage: document.getElementById('summaryMessage'),
+            summaryCardIcons: document.getElementById('summaryCardIcons'),
+            restartButton: document.getElementById('restartButton'),
+            shareButton: document.getElementById('shareButton'),
+            
+            userIdDisplay: document.getElementById('userIdDisplay'),
+            readingsModal: document.getElementById('readingsModal'),
+            closeModalButton: document.getElementById('closeModalButton'),
+            readingsList: document.getElementById('readingsList'),
 
-        // Event listeners
-        startBtn.addEventListener('click', startGame);
-        howToPlayBtn.addEventListener('click', showHowToPlay);
-        backToStartBtn.addEventListener('click', () => {
-            howToPlayScreen.classList.add('hidden');
-            startScreen.classList.remove('hidden');
-        });
-        nextBtn.addEventListener('click', () => {
-            currentQuestionIndex++;
-            renderQuestion();
-        });
-        playAgainBtn.addEventListener('click', () => {
-            currentQuestionIndex = 0;
-            score = 0;
-            endScreen.classList.add('hidden');
-            startScreen.classList.remove('hidden');
-            updateProgress();
-        });
+            messageBox: document.getElementById('messageBox'),
+        };
 
-        function startGame() {
-            startScreen.classList.add('hidden');
-            quizScreen.classList.remove('hidden');
-            currentQuestionIndex = 0;
-            score = 0;
-            updateProgress();
-            renderQuestion();
+        const state = {
+            selectedCardCount: 0
+        };
+
+        // UI state management
+        function showScreen(screenId) {
+            const screens = document.querySelectorAll('.screen');
+            screens.forEach(s => s.style.display = 'none');
+            document.getElementById(screenId).style.display = 'flex';
         }
 
-        function showHowToPlay() {
-            startScreen.classList.add('hidden');
-            howToPlayScreen.classList.remove('hidden');
+        function showMessageBox(message) {
+            elements.messageBox.textContent = message;
+            elements.messageBox.style.opacity = 1;
+            setTimeout(() => {
+                elements.messageBox.style.opacity = 0;
+            }, 2000);
         }
 
-        function updateProgress() {
-            const totalQuestions = questions.length;
-            const progress = (currentQuestionIndex / totalQuestions) * 100;
-            progressFill.style.width = `${progress}%`;
-            scoreLabel.textContent = `Điểm: ${score}`;
+        // --- Firebase/Firestore Functions ---
+        async function initializeFirebase() {
+            try {
+                if (!firebaseConfig) {
+                    console.error("Firebase config is not defined.");
+                    elements.loadingScreen.style.display = 'none';
+                    return;
+                }
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                userId = auth.currentUser.uid;
+                elements.userIdDisplay.textContent = `ID của bạn: ${userId}`;
+                console.log("Firebase initialized. User ID:", userId);
+            } catch (error) {
+                console.error("Error initializing Firebase:", error);
+            }
         }
 
-        function renderQuestion() {
-            if (currentQuestionIndex >= questions.length) {
-                showEndScreen();
+        async function saveReading(mode, selectedCards, summary) {
+            if (!userId) {
+                console.error("User not authenticated. Cannot save reading.");
+                return;
+            }
+            try {
+                const readingData = {
+                    userId: userId,
+                    mode: mode,
+                    cards: selectedCards,
+                    summary: summary,
+                    timestamp: serverTimestamp()
+                };
+
+                const readingsCollectionRef = collection(db, `artifacts/${appId}/users/${userId}/card_readings`);
+                await addDoc(readingsCollectionRef, readingData);
+                console.log("Reading saved successfully!");
+            } catch (error) {
+                console.error("Error saving reading:", error);
+            }
+        }
+
+        function loadReadings() {
+            if (!userId) {
+                console.error("User not authenticated. Cannot load readings.");
                 return;
             }
 
-            const currentQuestion = questions[currentQuestionIndex];
-            questionLabel.textContent = `Câu hỏi ${currentQuestionIndex + 1} / ${questions.length}`;
-            feedbackContainer.classList.add('hidden');
-            questionContent.innerHTML = '';
-            updateProgress();
+            const readingsCollectionRef = collection(db, `artifacts/${appId}/users/${userId}/card_readings`);
+            const q = query(readingsCollectionRef);
 
-            if (currentQuestion.type === 'drag-drop-pair') {
-                renderDragDropPair(currentQuestion);
-            } else if (currentQuestion.type === 'drag-drop-sentence') {
-                renderDragDropSentence(currentQuestion);
-            } else if (currentQuestion.type === 'multiple-choice') {
-                renderMultipleChoice(currentQuestion);
+            onSnapshot(q, (querySnapshot) => {
+                const readings = [];
+                querySnapshot.forEach((doc) => {
+                    readings.push({ id: doc.id, ...doc.data() });
+                });
+                displayReadings(readings);
+            }, (error) => {
+                console.error("Error fetching readings:", error);
+            });
+        }
+
+        function displayReadings(readings) {
+            elements.readingsList.innerHTML = '';
+            if (readings.length === 0) {
+                elements.readingsList.innerHTML = '<p class="text-gray-400">Không có bản ghi nào.</p>';
+                return;
+            }
+            
+            // Sort readings by timestamp in descending order
+            readings.sort((a, b) => b.timestamp?.toMillis() - a.timestamp?.toMillis());
+
+            readings.forEach(reading => {
+                const readingItem = document.createElement('div');
+                readingItem.className = 'bg-gray-800 p-4 rounded-lg mb-4 main-frame';
+                const date = reading.timestamp ? reading.timestamp.toDate().toLocaleString('vi-VN') : 'Không rõ ngày';
+                
+                let cardDetails = '';
+                if (reading.cards && Array.isArray(reading.cards)) {
+                    cardDetails = reading.cards.map(c => c.name).join(', ');
+                }
+                
+                readingItem.innerHTML = `
+                    <p class="text-sm text-gray-500">${date}</p>
+                    <p class="font-semibold mt-1">Chế độ: ${getModeName(reading.mode)}</p>
+                    <p class="text-sm mt-1">Lá bài: ${cardDetails}</p>
+                    <p class="text-sm mt-2 font-italic text-gray-300">"${reading.summary}"</p>
+                `;
+                elements.readingsList.appendChild(readingItem);
+            });
+        }
+        
+        function getModeName(mode) {
+            switch(mode) {
+                case 'threeCard': return 'Trải bài 3 lá';
+                case 'love': return 'Tình yêu';
+                case 'work': return 'Công việc';
+                case 'health': return 'Sức khỏe';
+                case 'dailyCard': return 'Lá bài hôm nay';
+                default: return 'Không xác định';
             }
         }
 
-        function renderDragDropPair(question) {
-            const dropZone = document.createElement('div');
-            dropZone.classList.add('flex', 'flex-col', 'items-center', 'space-y-4', 'mb-8', 'w-full');
 
-            const dragZone = document.createElement('div');
-            dragZone.classList.add('flex', 'flex-wrap', 'justify-center', 'mb-8');
-            const shuffledAnswers = shuffleArray(question.parts.map(p => p.answer));
+        // --- Game Logic ---
+        function shuffleDeck() {
+            const shuffledCards = [...cards].sort(() => 0.5 - Math.random());
+            return shuffledCards;
+        }
 
-            shuffledAnswers.forEach(ans => {
-                const item = document.createElement('div');
-                item.textContent = ans;
-                item.classList.add('drag-item');
-                item.setAttribute('draggable', true);
-                item.setAttribute('data-word', ans); // Thêm data-word để dễ dàng tìm kiếm
-                item.addEventListener('dragstart', (e) => e.dataTransfer.setData('text/plain', e.target.textContent));
-                dragZone.appendChild(item);
+        function setupDrawScreen() {
+            elements.cardContainer.innerHTML = '';
+            drawnCards = shuffleDeck().slice(0, 18);
+            drawnCards.forEach((card, index) => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'card';
+                cardElement.dataset.index = index;
+                cardElement.innerHTML = `
+                    <div class="card-inner">
+                        <div class="card-face card-back"></div>
+                        <div class="card-face card-front" style="background-image: url('${card.image}');"></div>
+                    </div>
+                `;
+                cardElement.addEventListener('click', () => handleCardClick(cardElement, card));
+                elements.cardContainer.appendChild(cardElement);
             });
+        }
 
-            question.parts.forEach((part, index) => {
-                const pair = document.createElement('div');
-                pair.classList.add('flex', 'items-center', 'space-x-4');
-                const questionWord = document.createElement('span');
-                questionWord.textContent = part.question;
-                questionWord.classList.add('text-2xl', 'font-bold');
-                const dropTarget = document.createElement('div');
-                dropTarget.classList.add('drop-target', 'text-2xl');
-                dropTarget.dataset.correct = part.answer;
-                dropTarget.textContent = '...';
+        function handleCardClick(cardElement, cardData) {
+            if (cardElement.classList.contains('flipped')) return;
 
-                dropTarget.addEventListener('dragover', (e) => e.preventDefault());
-                dropTarget.addEventListener('drop', (e) => {
-                    e.preventDefault();
-                    const draggedWord = e.dataTransfer.getData('text/plain');
-                    if (draggedWord === dropTarget.dataset.correct) {
-                        dropTarget.textContent = draggedWord;
-                        dropTarget.classList.remove('incorrect');
-                        dropTarget.classList.add('correct');
-                        // Sửa lỗi: Tìm phần tử drag-item trong toàn bộ questionContent
-                        const draggedItem = questionContent.querySelector(`.drag-item[data-word="${draggedWord}"]`);
-                        if (draggedItem) {
-                            draggedItem.style.display = 'none';
-                        }
-                        checkAllPairs(question.parts.length);
-                    } else {
-                        dropTarget.classList.add('incorrect');
-                        incorrectSound.play();
-                        showMessageBox('Oops! Cố gắng thêm một chút nữa nhé!');
+            const cardsToDraw = gameMode === 'dailyCard' || gameMode === 'love' || gameMode === 'work' || gameMode === 'health' ? 1 : 3;
+
+            if (state.selectedCardCount < cardsToDraw) {
+                state.selectedCardCount++;
+                cardElement.classList.add('flipped');
+                
+                const note = new Tone.PitchShift({
+                    pitch: Math.floor(Math.random() * 12) - 6,
+                    windowSize: 0.1,
+                }).toDestination();
+                
+                drawSound.triggerAttackRelease(["C4", "E4", "G4"], "8n");
+
+                setTimeout(() => {
+                    drawnCards[cardElement.dataset.index] = { ...cardData, isFlipped: true, element: cardElement };
+                    
+                    if (state.selectedCardCount === cardsToDraw) {
+                        setTimeout(() => showInterpretation(), 1000);
                     }
-                });
-                pair.appendChild(questionWord);
-                pair.appendChild(dropTarget);
-                dropZone.appendChild(pair);
-            });
-
-            questionContent.appendChild(dragZone);
-            questionContent.appendChild(dropZone);
-
-            let correctCount = 0;
-            function checkAllPairs(total) {
-                correctCount++;
-                if (correctCount === total) {
-                    onCorrectAnswer();
-                }
+                }, 600);
             }
         }
 
-        function renderDragDropSentence(question) {
-            const dropZone = document.createElement('div');
-            dropZone.classList.add('flex', 'flex-wrap', 'justify-center', 'mb-8', 'min-h-[100px]');
-            const dragZone = document.createElement('div');
-            dragZone.classList.add('flex', 'flex-wrap', 'justify-center', 'mb-8');
+        function showInterpretation() {
+            showScreen('interpretationScreen');
+            elements.cardInterpretations.innerHTML = '';
+            
+            const selectedCards = drawnCards.filter(c => c.isFlipped);
+            let interpretations = [];
+            
+            if (gameMode === 'threeCard') {
+                elements.interpretationTitle.textContent = "Kết quả trải bài 3 lá";
+                interpretations = [
+                    { title: "Quá khứ", card: selectedCards[0] },
+                    { title: "Hiện tại", card: selectedCards[1] },
+                    { title: "Tương lai", card: selectedCards[2] }
+                ];
+                elements.viewSummaryButton.style.display = 'block';
+            } else if (gameMode === 'dailyCard') {
+                elements.interpretationTitle.textContent = "Lá bài hôm nay của bạn";
+                interpretations = [{ title: "Thông điệp", card: selectedCards[0] }];
+                elements.viewSummaryButton.style.display = 'block';
+            } else {
+                elements.interpretationTitle.textContent = `Lời khuyên về ${getModeName(gameMode)}`;
+                interpretations = [{ title: "Lá bài chủ đạo", card: selectedCards[0] }];
+                elements.viewSummaryButton.style.display = 'block';
+            }
 
-            question.shuffledWords.forEach(word => {
-                const item = document.createElement('div');
-                item.textContent = word;
-                item.classList.add('drag-item');
-                item.setAttribute('draggable', true);
-                item.setAttribute('data-word', word); // Thêm data-word để dễ dàng tìm kiếm
-                item.addEventListener('dragstart', (e) => e.dataTransfer.setData('text/plain', e.target.textContent));
-                dragZone.appendChild(item);
+            interpretations.forEach(item => {
+                const interpretationDiv = document.createElement('div');
+                interpretationDiv.className = 'card-meaning flex flex-col items-center';
+                interpretationDiv.innerHTML = `
+                    <h3 class="text-xl font-semibold mb-2">${item.title}</h3>
+                    <div class="flex items-center space-x-2">
+                        <img src="${item.card.image}" alt="${item.card.name}" class="w-14 h-auto rounded-lg">
+                        <p class="font-bold text-lg">${item.card.name}</p>
+                    </div>
+                    <pre class="text-gray-300 mt-2 text-center text-sm whitespace-pre-wrap font-sans">${item.card.meaning}</pre>
+                `;
+                elements.cardInterpretations.appendChild(interpretationDiv);
             });
-
-            const dropTarget = document.createElement('div');
-            dropTarget.classList.add('drop-target', 'text-2xl', 'p-4', 'min-h-[80px]', 'w-full', 'mb-4');
-            dropTarget.textContent = 'Thả các từ vào đây...';
-
-            dropTarget.addEventListener('dragover', (e) => e.preventDefault());
-            dropTarget.addEventListener('drop', (e) => {
-                e.preventDefault();
-                const draggedWord = e.dataTransfer.getData('text/plain');
-                if (dropTarget.textContent === 'Thả các từ vào đây...') {
-                    dropTarget.textContent = draggedWord;
-                } else {
-                    dropTarget.textContent += ' ' + draggedWord;
-                }
-                // Sửa lỗi: Tìm phần tử drag-item trong toàn bộ questionContent
-                const draggedItem = questionContent.querySelector(`.drag-item[data-word="${draggedWord}"]`);
-                if (draggedItem) {
-                    draggedItem.style.display = 'none';
-                }
-            });
-
-            questionContent.appendChild(dragZone);
-            questionContent.appendChild(dropTarget);
-
-            const checkBtn = document.createElement('button');
-            checkBtn.classList.add('btn', 'mt-4');
-            checkBtn.textContent = 'Kiểm tra';
-            checkBtn.addEventListener('click', () => {
-                const result = dropTarget.textContent.replace(/\s+/g, ' ').trim();
-                const correct = question.sentence.replace(/\s+/g, ' ').trim();
-                if (result === correct) {
-                    onCorrectAnswer();
-                } else {
-                    onIncorrectAnswer('Chưa đúng rồi! Cố gắng thêm một chút nữa nhé!');
-                    dropTarget.classList.add('incorrect');
-                }
-            });
-            questionContent.appendChild(checkBtn);
         }
+        
+        async function showSummary() {
+            showScreen('summaryScreen');
+            elements.summaryMessage.textContent = 'Đang nhận thông điệp từ vũ trụ...';
+            elements.summaryCardIcons.innerHTML = '';
 
-        function renderMultipleChoice(question) {
-            const questionText = document.createElement('p');
-            questionText.classList.add('text-2xl', 'font-semibold', 'mb-6', 'w-full');
-            questionText.innerHTML = question.title;
-            questionContent.appendChild(questionText);
+            const selectedCards = drawnCards.filter(c => c.isFlipped);
+            let cardNames = selectedCards.map(c => c.name);
+            let cardMeanings = selectedCards.map(c => c.meaning);
             
-            const sentenceContainer = document.createElement('p');
-            sentenceContainer.classList.add('text-lg', 'font-normal', 'mb-6');
-            sentenceContainer.innerHTML = question.sentence.replace('__', '<span class="text-orange-600 font-bold">...</span>');
-            questionContent.appendChild(sentenceContainer);
+            let promptText = `Bạn là một người hướng dẫn tâm linh tài ba, có kinh nghiệm diễn giải bài tarot và mang năng lượng tích cực, hài hước. Giọng văn của bạn phải vừa huyền bí nhưng không kém phần dí dỏm, thực tế, đôi lúc 'khịa' nhẹ người dùng để họ giải tỏa căng thẳng. Lời khuyên của bạn phải có các câu văn ngắn, mỗi câu một dòng riêng biệt, để tăng sự gãy gọn và impact.`;
 
-            const optionsContainer = document.createElement('div');
-            optionsContainer.classList.add('flex', 'flex-col', 'space-y-4', 'w-full');
-            
-            question.options.forEach(option => {
-                const optionBtn = document.createElement('button');
-                optionBtn.textContent = option;
-                optionBtn.classList.add('btn', 'bg-blue-200', 'text-blue-900', 'hover:bg-blue-300', 'transition-colors', 'duration-200');
-                optionBtn.addEventListener('click', () => {
-                    if (option === question.correctAnswer) {
-                        onCorrectAnswer();
-                    } else {
-                        onIncorrectAnswer('Chưa đúng rồi! Hãy thử lại nào!');
-                    }
+            if (gameMode === 'threeCard') {
+                promptText += `\n\nĐây là kết quả trải bài 3 lá theo chủ đề "Quá khứ - Hiện tại - Tương lai".`;
+                promptText += `\n- Lá Quá khứ: "${cardNames[0]}" có ý nghĩa: "${cardMeanings[0]}"`;
+                promptText += `\n- Lá Hiện tại: "${cardNames[1]}" có ý nghĩa: "${cardMeanings[1]}"`;
+                promptText += `\n- Lá Tương lai: "${cardNames[2]}" có ý nghĩa: "${cardMeanings[2]}"`;
+                promptText += `\n\nTổng hợp ý nghĩa của cả ba lá bài này để tạo ra một lời khuyên trọn vẹn.`;
+            } else {
+                const modeName = getModeName(gameMode);
+                promptText += `\n\nĐây là kết quả trải bài một lá cho chủ đề "${modeName}".`;
+                promptText += `\n- Lá bài: "${cardNames[0]}" có ý nghĩa: "${cardMeanings[0]}"`;
+                promptText += `\n\nPhân tích lá bài này để đưa ra một lời khuyên chi tiết cho người dùng.`;
+            }
+
+            const payload = {
+                contents: [{ parts: [{ text: promptText }] }],
+                systemInstruction: {
+                    parts: [{ text: "Bạn là một người hướng dẫn tâm linh, diễn giải ý nghĩa của các lá bài. Hãy trả lời bằng tiếng Việt, với giọng văn trang trọng nhưng gần gũi." }]
+                },
+            };
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
                 });
-                optionsContainer.appendChild(optionBtn);
+
+                const result = await response.json();
+                const summaryText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                
+                if (summaryText) {
+                    elements.summaryMessage.textContent = summaryText;
+                } else {
+                    elements.summaryMessage.textContent = "Không thể tạo lời khuyên. Vui lòng thử lại.";
+                }
+            } catch (error) {
+                console.error("Error calling Gemini API:", error);
+                elements.summaryMessage.textContent = "Đã xảy ra lỗi khi kết nối. Vui lòng thử lại.";
+            }
+
+            selectedCards.forEach(card => {
+                const img = document.createElement('img');
+                img.src = card.image;
+                img.alt = card.name;
+                img.className = 'w-10 h-auto rounded';
+                elements.summaryCardIcons.appendChild(img);
             });
-            questionContent.appendChild(optionsContainer);
+            
+            const reading = {
+                mode: gameMode,
+                cards: selectedCards.map(c => ({ name: c.name, image: c.image, meaning: c.meaning })),
+                summary: elements.summaryMessage.textContent
+            };
+            saveReading(reading.mode, reading.cards, reading.summary);
         }
 
-        function onCorrectAnswer() {
-            score++;
-            correctSound.play();
-            feedbackText.textContent = 'Chính xác! Tuyệt vời!';
-            feedbackText.classList.remove('text-red-600');
-            feedbackText.classList.add('text-green-600');
-            feedbackContainer.classList.remove('hidden');
-            document.querySelectorAll('.drag-item, .drop-target, .btn').forEach(el => {
-                el.style.pointerEvents = 'none';
-            });
+        function resetGame() {
+            state.selectedCardCount = 0;
+            drawnCards = [];
+            gameMode = '';
+            showScreen('welcomeScreen');
+        }
+        
+        // --- Event Listeners ---
+        elements.startButton.addEventListener('click', () => {
+            showScreen('modeScreen');
+        });
+
+        elements.threeCardMode.addEventListener('click', () => {
+            gameMode = 'threeCard';
+            elements.drawInstructions.textContent = "Hãy chọn 3 lá bài";
+            setupDrawScreen();
+            showScreen('drawScreen');
+        });
+
+        elements.dailyCardMode.addEventListener('click', () => {
+            gameMode = 'dailyCard';
+            elements.drawInstructions.textContent = "Hãy chọn 1 lá bài hôm nay";
+            state.selectedCardCount = 0;
+            setupDrawScreen();
+            showScreen('drawScreen');
+        });
+
+        elements.loveMode.addEventListener('click', () => {
+            gameMode = 'love';
+            elements.drawInstructions.textContent = "Chọn một lá bài để nhận thông điệp về tình yêu";
+            state.selectedCardCount = 0;
+            setupDrawScreen();
+            showScreen('drawScreen');
+        });
+
+        elements.workMode.addEventListener('click', () => {
+            gameMode = 'work';
+            elements.drawInstructions.textContent = "Chọn một lá bài để nhận thông điệp về công việc";
+            state.selectedCardCount = 0;
+            setupDrawScreen();
+            showScreen('drawScreen');
+        });
+
+        elements.healthMode.addEventListener('click', () => {
+            gameMode = 'health';
+            elements.drawInstructions.textContent = "Chọn một lá bài để nhận thông điệp về sức khỏe";
+            state.selectedCardCount = 0;
+            setupDrawScreen();
+            showScreen('drawScreen');
+        });
+
+        elements.viewSummaryButton.addEventListener('click', showSummary);
+        elements.restartFromDrawButton.addEventListener('click', resetGame);
+        elements.restartFromInterpretationButton.addEventListener('click', resetGame);
+        elements.restartButton.addEventListener('click', resetGame);
+        elements.shareButton.addEventListener('click', async () => {
+            const summaryText = elements.summaryMessage.textContent;
+            try {
+                const el = document.createElement('textarea');
+                el.value = `Mystic Cards: ${summaryText}`;
+                document.body.appendChild(el);
+                el.select();
+                document.execCommand('copy');
+                document.body.removeChild(el);
+                
+                showMessageBox("Đã sao chép thông điệp!");
+            } catch (err) {
+                console.error("Could not copy text: ", err);
+                showMessageBox("Không thể sao chép thông điệp.");
+            }
+        });
+
+        elements.viewReadingsButton.addEventListener('click', () => {
+            elements.readingsModal.style.display = 'flex';
+            loadReadings();
+        });
+
+        elements.closeModalButton.addEventListener('click', () => {
+            elements.readingsModal.style.display = 'none';
+        });
+
+        // Initialize on window load
+        window.onload = function() {
             setTimeout(() => {
-                document.querySelectorAll('.drag-item, .drop-target, .btn').forEach(el => {
-                    el.style.pointerEvents = 'auto';
+                initializeFirebase().then(() => {
+                    elements.loadingScreen.style.display = 'none';
+                    showScreen('welcomeScreen');
                 });
             }, 1000);
-            updateProgress();
-        }
-
-        function onIncorrectAnswer(message) {
-            incorrectSound.play();
-            feedbackText.textContent = message;
-            feedbackText.classList.remove('text-green-600');
-            feedbackText.classList.add('text-red-600');
-            feedbackContainer.classList.remove('hidden');
-        }
-
-        function showEndScreen() {
-            quizScreen.classList.add('hidden');
-            endScreen.classList.remove('hidden');
-            finalScore.textContent = `Điểm: ${score} / ${questions.length}`;
-        }
-
-        // Utility function to shuffle an array
-        function shuffleArray(array) {
-            for (let i = array.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [array[i], array[j]] = [array[j], array[i]];
-            }
-            return array;
-        }
-
-        // Initial setup
-        window.addEventListener('load', () => {
-            // No action needed here as event listeners are already set up.
-        });
+        };
     </script>
 </body>
 </html>
